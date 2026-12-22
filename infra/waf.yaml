@@ -1,0 +1,32 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Per-IP rate limit for the dashboard. CloudFront web ACLs live in us-east-1.
+
+Resources:
+  WebACL:
+    Type: AWS::WAFv2::WebACL
+    Properties:
+      Name: health-dashboard
+      Scope: CLOUDFRONT
+      DefaultAction:
+        Allow: {}
+      VisibilityConfig:
+        SampledRequestsEnabled: false # Samples would hold the site code.
+        CloudWatchMetricsEnabled: true
+        MetricName: health-dashboard
+      Rules:
+        - Name: ip-rate
+          Priority: 1
+          Action:
+            Block: {}
+          Statement:
+            RateBasedStatement:
+              Limit: 200
+              AggregateKeyType: IP
+          VisibilityConfig:
+            SampledRequestsEnabled: false # Samples would hold the site code.
+            CloudWatchMetricsEnabled: true
+            MetricName: health-dashboard-ip-rate
+
+Outputs:
+  WebACLArn:
+    Value: !GetAtt WebACL.Arn

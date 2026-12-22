@@ -1,0 +1,6 @@
+dist/
+*.zip
+.env
+backup*.json
+export.xml
+apple_health_export/
