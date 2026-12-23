@@ -66,11 +66,11 @@ You need an AWS account, the AWS CLI signed in to it, and Go 1.26, Node 24, Pyth
 
 For a new account, choose [Sign up for AWS (advanced)](https://docs.aws.amazon.com/accounts/latest/reference/sign-up-for-aws.html). The simpler new sign-up keeps you to one region that AWS picks, and its rules block the CloudFormation steps this setup needs in us-east-1.
 
-The steps below run one live copy, but have not been tried on a brand new AWS account yet. If something fails, see [If the first deploy fails](#if-the-first-deploy-fails).
+These steps have been followed from scratch in an existing AWS account, but not in a brand new one yet. If something fails, see [If the first deploy fails](#if-the-first-deploy-fails).
 
 1. In this repo, run `./scripts/deploy.sh`.
 2. In the frontend repo, run `npm ci` and then `./scripts/deploy-site.sh`.
-3. Open the address that step 1 printed, and enter the site code from `~/.config/health-dashboard/pin`.
+3. Open the address that step 1 printed, and enter the site code from `~/.config/health-dashboard/pin`. The frontend README shows how to give it an icon on your phone.
 
 Step 1 works without any settings. To change something, create `~/.config/health-dashboard/settings.env` before you start. Every line is optional:
 
@@ -105,13 +105,14 @@ With your own address, step 1 waits until the certificate is confirmed through D
 
 Keep a private copy of `~/.config/health-dashboard/`. It holds the site code, a secret and your settings. Deploying without it, such as from another computer, makes a new code and drops your own address.
 
-Pull both repos, then run step 1 and step 2 again, in that order. The table can be restored to any moment in the last 35 days from the DynamoDB console, but only as a new table, and the app only reads the one called `health-dashboard`. To go back, these steps come from the AWS documentation and have not been tried:
+Pull both repos, then run step 1 and step 2 again, in that order. The table can be restored to any moment in the last 35 days from the DynamoDB console, but only as a new table, and the app only reads the one called `health-dashboard`. To go back, follow these steps. The first two have been tried, and the rest come from the AWS documentation:
 
 1. Restore to another name, and check that your log is in it.
 2. Make an on-demand backup of that new table, and wait until it is available.
-3. Delete `health-dashboard`, then restore the backup under that name, with its index.
-4. Turn point-in-time recovery on again.
-5. Once the app shows your log, delete the table from step 1 and the backup from step 2.
+3. Restore the backup to a spare name first, then delete that spare table. Some company accounts block this, and you need to know before the next step. If it is blocked, stop here: `health-dashboard` is still in place.
+4. Delete `health-dashboard`, then restore the backup under that name, with its index.
+5. Turn point-in-time recovery on again.
+6. Once the app shows your log, delete the table from step 1 and the backup from step 2.
 
 To keep a copy of your own as well, with your region:
 
