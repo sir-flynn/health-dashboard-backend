@@ -1,6 +1,10 @@
 package heart
 
-import "health-dashboard/internal/model"
+import (
+	"slices"
+
+	"health-dashboard/internal/model"
+)
 
 const (
 	// defaultSet stands in for the length of a set with no tempo.
@@ -30,11 +34,11 @@ func began(ex model.SessionExercise, set model.Set) int64 {
 	return unix(set.At) - length(ex, set)
 }
 
-// restEnds is the last moment known to be before the next set, whichever exercise that belongs to.
+// restEnds is the last moment known to be before the next set or warm-up, whichever exercise that belongs to.
 func restEnds(s model.Session, end int64) int64 {
 	until := end + longRest
 	for _, ex := range s.Queue {
-		for _, set := range ex.ActualSets {
+		for _, set := range slices.Concat(warmups(ex), ex.ActualSets) {
 			if unix(set.At) <= end {
 				continue
 			}
@@ -46,6 +50,14 @@ func restEnds(s model.Session, end int64) int64 {
 		}
 	}
 	return until
+}
+
+func warmups(ex model.SessionExercise) []model.Set {
+	var out []model.Set
+	for _, w := range ex.ActualWarmups {
+		out = append(out, model.Set{Reps: w.Reps, At: w.At, StartedAt: w.StartedAt})
+	}
+	return out
 }
 
 // length estimates how many seconds a set took.

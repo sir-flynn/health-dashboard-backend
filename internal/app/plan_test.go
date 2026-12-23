@@ -190,3 +190,24 @@ func TestAPlanChangeKeepsTheExactWeight(t *testing.T) {
 		}
 	}
 }
+
+func TestWarmupTimesAreCheckedLikeSetTimes(t *testing.T) {
+	left := 2
+	body, err := checkSave(model.SaveBody{Sets: []model.Set{{Reps: 8, RIR: &left}}, Warmups: []model.Warmup{
+		{Reps: 6, StartedAt: "2026-12-23T07:10:00Z", At: "2026-12-23T07:10:30Z"},
+		{Reps: 4, StartedAt: "2026-12-23T07:12:30Z", At: "2026-12-23T07:12:00Z"},
+		{Reps: 4, StartedAt: "2026-12-23T07:12:30Z", At: "soon"},
+	}}, progress.LoadKG, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if w := body.Warmups[0]; w.StartedAt == "" || w.At == "" {
+		t.Errorf("good times were dropped: %+v", w)
+	}
+	if w := body.Warmups[1]; w.StartedAt != "" || w.At == "" {
+		t.Errorf("a start after the end was kept: %+v", w)
+	}
+	if w := body.Warmups[2]; w.StartedAt != "" || w.At != "" {
+		t.Errorf("a time that is not one was kept: %+v", w)
+	}
+}

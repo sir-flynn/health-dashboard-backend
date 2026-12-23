@@ -153,3 +153,18 @@ func TestSummaryForgetsARecoveryItCannotTrust(t *testing.T) {
 		t.Fatalf("%+v", summary)
 	}
 }
+
+func TestAWarmUpEndsTheRestBeforeIt(t *testing.T) {
+	row := model.SessionExercise{Equipment: model.Equipment{Tempo: steady}, ActualSets: []model.Set{pacedSet(0, 10)}}
+	warm := pacedSet(85, 6) // 35 seconds after the row, which is too soon to read a full recovery.
+	press := model.SessionExercise{Equipment: model.Equipment{Tempo: steady}, ActualSets: []model.Set{pacedSet(200, 10)},
+		ActualWarmups: []model.Warmup{{Reps: warm.Reps, StartedAt: warm.StartedAt, At: warm.At}}}
+	timed := setHeart(model.Session{Queue: []model.SessionExercise{row, press}}, row, 0, climb())
+	if timed.Peak != 130 || timed.Low != 0 || timed.Drop != nil {
+		t.Errorf("with a timed warm-up: %+v", timed)
+	}
+	press.ActualWarmups[0].At, press.ActualWarmups[0].StartedAt = "", ""
+	if old := setHeart(model.Session{Queue: []model.SessionExercise{row, press}}, row, 0, climb()); old.Drop == nil {
+		t.Errorf("an older log without the time: %+v", old)
+	}
+}

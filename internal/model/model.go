@@ -162,6 +162,9 @@ type Warmup struct {
 	WeightKg float64 `json:"weightKg"`
 	Reps     int     `json:"reps"`
 	Note     string  `json:"note,omitempty"`
+	// At and StartedAt are kept the same way as for a working set.
+	At        string `json:"at,omitempty"`
+	StartedAt string `json:"startedAt,omitempty"`
 }
 
 type Slot struct {

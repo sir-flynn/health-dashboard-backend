@@ -40,7 +40,8 @@ chmod 600 "$PIN_FILE" "$ORIGIN_FILE"
 PIN="$(tr -d '[:space:]' < "$PIN_FILE")"
 ORIGIN="$(tr -d '[:space:]' < "$ORIGIN_FILE")"
 if (( ${#PIN} < 12 )); then
-  echo "Your site code is short, so it is easier to guess. The README says how to change it." >&2
+  echo "The site code has to have at least 12 digits. The README says how to change it." >&2
+  exit 1
 fi
 
 CERT=""

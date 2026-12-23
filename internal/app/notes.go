@@ -42,6 +42,18 @@ func cleanNote(note string) (string, error) {
 	return note, nil
 }
 
+// cleanTimes drops a time that cannot be right, because the log matters more than when it happened.
+func cleanTimes(startedAt, at string) (string, string) {
+	end, err := heart.ParseTime(at)
+	if err != nil {
+		return "", ""
+	}
+	if start, err := heart.ParseTime(startedAt); err != nil || start >= end {
+		return "", at
+	}
+	return startedAt, at
+}
+
 // checkSave validates a log and works out its effort from the reps in reserve.
 func checkSave(body model.SaveBody, loadMode, unit string) (model.SaveBody, error) {
 	most := gymUnits[model.UnitOr(unit)].most
@@ -52,19 +64,14 @@ func checkSave(body model.SaveBody, loadMode, unit string) (model.SaveBody, erro
 		return body, &InputError{Msg: "That is more sets than the log accepts."}
 	}
 	for i, s := range body.Sets {
-		end, err := heart.ParseTime(s.At)
-		if err != nil {
-			body.Sets[i].At = ""
-		}
-		if start, err := heart.ParseTime(s.StartedAt); err != nil || start >= end {
-			body.Sets[i].StartedAt = ""
-		}
+		body.Sets[i].StartedAt, body.Sets[i].At = cleanTimes(s.StartedAt, s.At)
 		if s.Reps < 0 || s.Reps > 50 || s.Seconds < 0 || s.Seconds > 600 || s.WeightKg < 0 || s.WeightKg > most ||
 			s.BPM < 0 || s.BPM > 240 || (s.RIR != nil && (*s.RIR < 0 || *s.RIR > progress.MaxRIR)) {
 			return body, &InputError{Msg: "A set is outside the range the log accepts."}
 		}
 	}
-	for _, w := range body.Warmups {
+	for i, w := range body.Warmups {
+		body.Warmups[i].StartedAt, body.Warmups[i].At = cleanTimes(w.StartedAt, w.At)
 		if _, err := cleanNote(w.Note); err != nil {
 			return body, err
 		}

@@ -21,7 +21,7 @@ Parameters:
   SitePin:
     Type: String
     NoEcho: true
-    MinLength: 8
+    MinLength: 12
     MaxLength: 64
     Description: Code the phone sends after the first unlock. Not a user account.
   OriginSecret:
