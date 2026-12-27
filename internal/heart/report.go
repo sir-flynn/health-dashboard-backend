@@ -16,6 +16,7 @@ func ReadReport(body *model.HeartSync) error {
 	for _, name := range []string{
 		"HEART DATES", "HEART VALUES", "RESTING DATES", "RESTING VALUES", "WEIGHT DATES", "WEIGHT VALUES", "WEIGHT UNITS",
 		"ENERGY DATES", "ENERGY VALUES", "ENERGY UNITS", "SLEEP STARTS", "SLEEP ENDS", "SLEEP VALUES",
+		"DISTANCE STARTS", "DISTANCE ENDS", "DISTANCE VALUES", "DISTANCE UNITS",
 	} {
 		parts[name] = &strings.Builder{}
 	}
@@ -38,7 +39,12 @@ func ReadReport(body *model.HeartSync) error {
 	body.Weight, body.Energy = readings("WEIGHT"), readings("ENERGY")
 	body.Weight.Units, body.Energy.Units = parts["WEIGHT UNITS"].String(), parts["ENERGY UNITS"].String()
 
-	starts, ends, stages := lines(parts["SLEEP STARTS"].String()), lines(parts["SLEEP ENDS"].String()), lines(parts["SLEEP VALUES"].String())
+	body.Distance = model.Distance{
+		Starts: parts["DISTANCE STARTS"].String(), Ends: parts["DISTANCE ENDS"].String(),
+		Values: parts["DISTANCE VALUES"].String(), Units: parts["DISTANCE UNITS"].String(),
+	}
+
+	starts, ends, stages := Lines(parts["SLEEP STARTS"].String()), Lines(parts["SLEEP ENDS"].String()), Lines(parts["SLEEP VALUES"].String())
 	if len(starts) != len(ends) || len(starts) != len(stages) {
 		return ErrCount
 	}

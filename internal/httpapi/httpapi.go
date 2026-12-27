@@ -27,6 +27,7 @@ func New(application *app.App, pin, origin string) http.Handler {
 		writeJSON(w, http.StatusOK, ov)
 	})
 	addPlan(mux, application)
+	addRuns(mux, application)
 	mux.HandleFunc("POST /api/sessions", func(w http.ResponseWriter, r *http.Request) {
 		var body struct {
 			DayID string `json:"dayId"`

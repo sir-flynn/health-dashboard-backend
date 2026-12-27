@@ -39,11 +39,11 @@ func ParseTime(text string) (int64, error) {
 
 // ParseReadings joins the two lists and drops values outside min to max. "92 count/min" reads as 92.
 func ParseReadings(r model.Readings, low, high float64) ([]Point, error) {
-	times, values := lines(r.Times), lines(r.Values)
+	times, values := Lines(r.Times), Lines(r.Values)
 	if len(times) != len(values) {
 		return nil, ErrCount
 	}
-	if given := lines(r.Units); len(given) == len(values) {
+	if given := Lines(r.Units); len(given) == len(values) {
 		for i := range values {
 			number, _, _ := strings.Cut(values[i], " ")
 			values[i] = number + " " + given[i]
@@ -70,7 +70,8 @@ func ParseReadings(r model.Readings, low, high float64) ([]Point, error) {
 	return points, nil
 }
 
-func lines(text string) []string {
+// Lines gives every line that is not empty, without the space around it.
+func Lines(text string) []string {
 	out := []string{}
 	for line := range strings.Lines(text) {
 		if line = strings.TrimSpace(line); line != "" {

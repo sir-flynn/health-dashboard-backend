@@ -27,7 +27,7 @@ const (
 )
 
 // Build writes the debrief. It never changes a weight: that only comes from reps and effort.
-func Build(s model.Session, sessions []model.Session, now time.Time) model.Debrief {
+func Build(s model.Session, sessions []model.Session, runs []model.Run, now time.Time) model.Debrief {
 	out := model.Debrief{Findings: []model.Finding{}, Progress: []string{}}
 	hardLifts, easyLifts := efforts(s)
 	lifts := count(s)
@@ -35,7 +35,7 @@ func Build(s model.Session, sessions []model.Session, now time.Time) model.Debri
 		return out
 	}
 	felt := feel(s, len(hardLifts), len(easyLifts), lifts)
-	found := differences(s, sessions)
+	found := differences(s, sessions, runs)
 	struggled := len(hardLifts) > 0 || s.RoughDay
 	out.Explains = struggled && slices.ContainsFunc(found, isHarder)
 	for _, d := range shown(found, out.Explains) {

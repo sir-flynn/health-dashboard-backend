@@ -17,5 +17,9 @@ func (a *App) Debrief(ctx context.Context, id string) (model.Debrief, error) {
 	if err != nil {
 		return model.Debrief{}, err
 	}
-	return debrief.Build(sess, sessions, a.Now()), nil
+	runs, err := a.runs(ctx)
+	if err != nil {
+		return model.Debrief{}, err
+	}
+	return debrief.Build(sess, sessions, runs, a.Now()), nil
 }

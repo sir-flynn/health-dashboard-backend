@@ -4,6 +4,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"flag"
 	"fmt"
 	"log"
@@ -11,6 +12,7 @@ import (
 
 	"health-dashboard/internal/app"
 	"health-dashboard/internal/repo"
+	"health-dashboard/internal/run"
 )
 
 func main() {
@@ -29,7 +31,11 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
+	history, err := store.LoadRuns(ctx)
+	if err != nil && !errors.Is(err, repo.ErrNotFound) {
+		log.Fatal(err)
+	}
 	for _, s := range sessions[:min(*count, len(sessions))] {
-		fmt.Println(app.Review(s, sessions))
+		fmt.Println(app.Review(s, sessions, run.Kept(history.Runs)))
 	}
 }

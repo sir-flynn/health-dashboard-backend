@@ -46,6 +46,11 @@ func FillDemo(ctx context.Context, r repo.Repo, zone *time.Location, now time.Ti
 			return len(slot.DayIDs) > 0 && strings.EqualFold(slot.Weekday, date.Weekday().String())
 		})
 		if at < 0 {
+			if date.Weekday() == time.Sunday {
+				if err := d.run(ctx, date, back); err != nil {
+					return err
+				}
+			}
 			continue
 		}
 		options := plan.Week[at].DayIDs
@@ -55,6 +60,17 @@ func FillDemo(ctx context.Context, r repo.Repo, zone *time.Location, now time.Ti
 		}
 	}
 	return nil
+}
+
+// run adds a 5 km run that gets a little faster every week.
+func (d *demo) run(ctx context.Context, date time.Time, back int) error {
+	start := time.Date(date.Year(), date.Month(), date.Day(), demoHour+2, 0, 0, 0, date.Location())
+	d.clock = start.Add(time.Duration(1700+back*4) * time.Second)
+	_, err := d.app.SaveRuns(ctx, []model.ExportedRun{{
+		Span:   model.Span{Start: start.UTC().Format(time.RFC3339), End: d.clock.UTC().Format(time.RFC3339)},
+		Metres: 5000, Seconds: d.clock.Sub(start).Seconds(),
+	}})
+	return err
 }
 
 func (d *demo) workout(ctx context.Context, dayID string) error {

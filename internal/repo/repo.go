@@ -24,6 +24,8 @@ type Repo interface {
 	LoadHeart(ctx context.Context, sessionID string) (model.HeartLog, error)
 	SaveHeart(ctx context.Context, log model.HeartLog) error
 	DeleteHeart(ctx context.Context, sessionID string) error
+	LoadRuns(ctx context.Context) (model.RunLog, error)
+	SaveRuns(ctx context.Context, log model.RunLog) error
 	ActiveID(ctx context.Context) (string, error)
 	SetActive(ctx context.Context, id string) error
 }

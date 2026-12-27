@@ -115,8 +115,11 @@ func bodyWeight(unit string) factor {
 }
 
 // differences lists what was unusual about a session, most important first.
-func differences(s model.Session, sessions []model.Session) []difference {
+func differences(s model.Session, sessions []model.Session, runs []model.Run) []difference {
 	var found []difference
+	if d, ok := ran(s, runs); ok {
+		found = append(found, d)
+	}
 	rest, rested := rests(s)
 	if rested {
 		found = append(found, rest)

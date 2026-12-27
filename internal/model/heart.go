@@ -102,6 +102,8 @@ type HeartSync struct {
 	Weight   Readings        `json:"weight"`
 	Sleep    []Span          `json:"sleep"`
 	Workouts []SyncedWorkout `json:"workouts"`
+	// Distance only comes in a report.
+	Distance Distance `json:"-"`
 }
 
 type Readings struct {

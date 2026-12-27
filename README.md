@@ -20,7 +20,9 @@ Every set is rated by reps left in reserve (0 to 4, where 4 means four or more).
 
 ## Apple Health
 
-`POST /api/apple-health/sync` takes readings from the phone, either from the Health export file that the app reads or from a Shortcut. It matches them to sessions by time and drops the rest.
+`POST /api/apple-health/sync` takes readings from the phone, either from the Health export file that the app reads or from a Shortcut. It matches them to sessions by time and drops the rest, apart from runs.
+
+Runs come from `internal/run`. The Shortcut sends walking and running distance, and runs are found in it by speed. The Health export has the exact figures, and those win. Only the date, distance and time of each run are kept. The debrief mentions a run only when it was longer or faster than usual, shortly before leg lifts.
 
 - A session runs from its start to its last rated set, or the last saved exercise for older sessions. The Finish button only counts when neither is known, because it is sometimes pressed hours later.
 - A watch workout belongs to a session when at least half of the shorter one overlaps. Old sessions with only a date need strength training on that day.

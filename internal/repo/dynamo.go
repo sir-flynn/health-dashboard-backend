@@ -230,6 +230,29 @@ func (d *Dynamo) DeleteHeart(ctx context.Context, sessionID string) error {
 	return d.remove(ctx, "HEART", sessionID)
 }
 
+func (d *Dynamo) LoadRuns(ctx context.Context) (model.RunLog, error) {
+	item, err := d.get(ctx, "RUNS", "ALL")
+	if err != nil {
+		return model.RunLog{}, err
+	}
+	var log model.RunLog
+	if err := json.Unmarshal([]byte(item.Doc), &log); err != nil {
+		return model.RunLog{}, err
+	}
+	log.Generation = item.Gen
+	return log, nil
+}
+
+func (d *Dynamo) SaveRuns(ctx context.Context, log model.RunLog) error {
+	prev := log.Generation
+	log.Generation = prev + 1
+	b, err := json.Marshal(log)
+	if err != nil {
+		return err
+	}
+	return d.putVersion(ctx, row{PK: "RUNS", SK: "ALL", Gen: log.Generation, Doc: string(b)}, prev)
+}
+
 func (d *Dynamo) ActiveID(ctx context.Context) (string, error) {
 	item, err := d.get(ctx, "ACTIVE", "CURRENT")
 	if err == ErrNotFound {

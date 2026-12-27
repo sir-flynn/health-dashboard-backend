@@ -20,7 +20,7 @@ func past(summary model.HeartSummary) []model.Session {
 }
 
 func explain(s model.Session, sessions []model.Session) ([]string, []model.Finding, bool) {
-	d := Build(s, sessions, time.Now())
+	d := Build(s, sessions, nil, time.Now())
 	hard, _ := efforts(s)
 	return hard, d.Findings, d.Explains
 }

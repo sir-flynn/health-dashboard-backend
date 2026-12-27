@@ -64,7 +64,16 @@ func (a *App) Overview(ctx context.Context) (model.Overview, error) {
 	}
 	local := a.Now().In(a.zone)
 	weekday := strings.ToLower(local.Weekday().String())
-	text, focus, gym := planWeek(prog, sessions, local)
+	runs, err := a.runs(ctx)
+	if err != nil {
+		return model.Overview{}, err
+	}
+	lastRun := a.latestRun(runs, unitOf(prog))
+	planned := prog
+	if lastRun != nil && lastRun.Date == a.today() {
+		planned.Week = markRun(prog.Week, weekday)
+	}
+	text, focus, gym := planWeek(planned, sessions, local)
 
 	var active *model.Session
 	if id, err := a.repo.ActiveID(ctx); err != nil {
@@ -110,6 +119,7 @@ func (a *App) Overview(ctx context.Context) (model.Overview, error) {
 		ActiveSession: active,
 		Recent:        recent,
 		Last:          last,
+		Run:           lastRun,
 	}, nil
 }
 

@@ -312,6 +312,8 @@ type Overview struct {
 	ActiveSession *Session           `json:"activeSession,omitempty"`
 	Recent        []Session          `json:"recent"`
 	Last          map[string]LastLog `json:"last"`
+	// Run is the last run, if there is one.
+	Run *RunLine `json:"run,omitempty"`
 }
 
 type SaveBody struct {

@@ -10,7 +10,7 @@ import (
 )
 
 // Review writes one session as plain text, with reps in reserve, pulse and notes.
-func Review(s model.Session, sessions []model.Session) string {
+func Review(s model.Session, sessions []model.Session, runs []model.Run) string {
 	var b strings.Builder
 	fmt.Fprintf(&b, "%s  %s (%s)\n", s.Date, s.Title, s.Status)
 	if s.RoughDay {
@@ -23,7 +23,7 @@ func Review(s model.Session, sessions []model.Session) string {
 		fmt.Fprintf(&b, "  Heart rate: average %d, peak %d, %d readings; %d min, %d kcal; resting %d, slept %d min, weighed %s\n",
 			h.Average, h.Peak, h.Readings, h.Minutes, h.Kcal, h.RestingBPM, h.SleepMin, debrief.BodyWeight(h.BodyKg, s.Unit))
 	}
-	d := debrief.Build(s, sessions, time.Now())
+	d := debrief.Build(s, sessions, runs, time.Now())
 	fmt.Fprintf(&b, "  Debrief: %s %s\n", d.Headline, d.Text)
 	for _, f := range d.Findings {
 		fmt.Fprintf(&b, "    %s: %s %s\n", f.Weight, f.Text, f.Meaning)

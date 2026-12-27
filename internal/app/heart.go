@@ -10,6 +10,7 @@ import (
 	"health-dashboard/internal/heart"
 	"health-dashboard/internal/model"
 	"health-dashboard/internal/repo"
+	"health-dashboard/internal/run"
 )
 
 const legacyKind = "legacy"
@@ -18,6 +19,7 @@ type synced struct {
 	beats, resting, weight, energy []heart.Point
 	sleep                          []heart.Span
 	workouts                       []model.WatchWorkout
+	steps                          []run.Step
 }
 
 // HeartSessions lists when each session took place, so the phone only sends what can be matched.
@@ -69,7 +71,15 @@ func (a *App) SyncReport(ctx context.Context, report string) (string, error) {
 		return "", &InputError{Msg: "No heart rate readings arrived. Check that both lines in your Text action have a bubble, and that the report field has the Text bubble in it."}
 	}
 	out, err := a.saveHealth(ctx, "", data)
-	return fmt.Sprintf("%d heart rate readings arrived. %s", len(data.beats), out.Message), err
+	if err != nil {
+		return "", err
+	}
+	message := fmt.Sprintf("%d heart rate readings arrived. %s", len(data.beats), out.Message)
+	saved, err := a.syncRuns(ctx, data.steps)
+	if saved > 0 {
+		message += fmt.Sprintf(" Runs saved: %d.", saved)
+	}
+	return message, err
 }
 
 func (a *App) saveHealth(ctx context.Context, id string, data synced) (model.HeartSynced, error) {
@@ -209,6 +219,11 @@ func readSync(body model.HeartSync) (synced, error) {
 		if err := heart.ReadReport(&body); err != nil {
 			return out, fmt.Errorf("sleep: %w", err)
 		}
+		steps, err := run.Parse(body.Distance)
+		if err != nil {
+			return out, fmt.Errorf("distance: %w", err)
+		}
+		out.steps = steps
 	}
 	for _, kind := range []struct {
 		name      string

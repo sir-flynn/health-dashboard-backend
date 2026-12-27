@@ -15,6 +15,7 @@ type Memory struct {
 	programme *model.Programme
 	sessions  map[string]model.Session
 	hearts    map[string]model.HeartLog
+	runs      model.RunLog
 	active    string
 }
 
@@ -125,6 +126,26 @@ func (m *Memory) DeleteHeart(ctx context.Context, sessionID string) error {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	delete(m.hearts, sessionID)
+	return nil
+}
+
+func (m *Memory) LoadRuns(ctx context.Context) (model.RunLog, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if m.runs.Generation == 0 {
+		return model.RunLog{}, ErrNotFound
+	}
+	return clone(m.runs), nil
+}
+
+func (m *Memory) SaveRuns(ctx context.Context, log model.RunLog) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if m.runs.Generation != log.Generation {
+		return ErrConflict
+	}
+	log.Generation++
+	m.runs = clone(log)
 	return nil
 }
 
