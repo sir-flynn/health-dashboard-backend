@@ -5,7 +5,7 @@ type Run struct {
 	Start  int64   `json:"start"`
 	End    int64   `json:"end"`
 	Metres float64 `json:"metres,omitempty"`
-	// Seconds is how long it took without any pauses.
+	// Seconds is how long it took without any pauses or stops.
 	Seconds int64 `json:"seconds,omitempty"`
 	// Exact means it came from the workout itself, not worked out from the distance readings.
 	Exact bool `json:"exact,omitempty"`

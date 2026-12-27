@@ -15,6 +15,13 @@ import (
 // maxRuns is about ten years of running twice a week.
 const maxRuns = 1000
 
+// A Shortcut sends the last 4 days. Its key must not be able to push out older runs, so it only reaches back
+// a little further, and there is a limit to how many runs that time can hold.
+const (
+	syncReach = 7 * 24 * time.Hour
+	maxSynced = 20
+)
+
 // Runs lists the runs, newest first.
 func (a *App) Runs(ctx context.Context) ([]model.RunLine, error) {
 	prog, err := a.repo.LoadProgramme(ctx)
@@ -47,7 +54,7 @@ func (a *App) SaveRuns(ctx context.Context, exported []model.ExportedRun) (int, 
 			found = append(found, r)
 		}
 	}
-	return a.storeRuns(ctx, found)
+	return a.storeRuns(ctx, found, noLimit)
 }
 
 // RemoveRun takes one run out for good.
@@ -66,7 +73,7 @@ func (a *App) RemoveRun(ctx context.Context, start int64) error {
 	})
 }
 
-func (a *App) storeRuns(ctx context.Context, found []model.Run) (int, error) {
+func (a *App) storeRuns(ctx context.Context, found []model.Run, allowed func([]model.Run) bool) (int, error) {
 	tomorrow := a.Now().AddDate(0, 0, 1).Unix()
 	found = slices.DeleteFunc(found, func(r model.Run) bool { return r.End > tomorrow })
 	if len(found) == 0 {
@@ -78,7 +85,8 @@ func (a *App) storeRuns(ctx context.Context, found []model.Run) (int, error) {
 		if err != nil && !errors.Is(err, repo.ErrNotFound) {
 			return err
 		}
-		if log.Runs, saved = run.Merge(log.Runs, found); saved == 0 {
+		if log.Runs, saved = run.Merge(log.Runs, found); saved == 0 || !allowed(log.Runs) {
+			saved = 0
 			return nil
 		}
 		log.Runs = log.Runs[max(0, len(log.Runs)-maxRuns):]
@@ -122,5 +130,15 @@ func markRun(week []model.WeekSlot, weekday string) []model.WeekSlot {
 
 // syncRuns finds the runs in what the Shortcut sent.
 func (a *App) syncRuns(ctx context.Context, steps []run.Step) (int, error) {
-	return a.storeRuns(ctx, run.Find(steps))
+	since := a.Now().Add(-syncReach).Unix()
+	old := func(r model.Run) bool { return r.Start < since }
+	found := slices.DeleteFunc(run.Find(steps), old)
+	if len(found) > maxSynced {
+		return 0, nil
+	}
+	return a.storeRuns(ctx, found, func(all []model.Run) bool {
+		return len(slices.DeleteFunc(slices.Clone(all), old)) <= maxSynced
+	})
 }
+
+func noLimit([]model.Run) bool { return true }

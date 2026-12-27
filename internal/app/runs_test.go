@@ -10,6 +10,7 @@ import (
 
 	"health-dashboard/internal/model"
 	"health-dashboard/internal/repo"
+	"health-dashboard/internal/run"
 )
 
 // runReport is a run as the Shortcut sends it, beside the heart rate that always comes with it.
@@ -91,4 +92,42 @@ func TestRunsFromTheExport(t *testing.T) {
 	if _, err := a.SaveRuns(ctx, []model.ExportedRun{{}}); !errors.As(err, &input) {
 		t.Fatalf("no dates: %v", err)
 	}
+}
+
+func TestTheShortcutCannotPushOutRuns(t *testing.T) {
+	ctx, mem := context.Background(), repo.NewMemory()
+	if err := Seed(ctx, mem); err != nil {
+		t.Fatal(err)
+	}
+	a := New(mem, time.UTC)
+	day := time.Date(2026, 11, 15, 9, 0, 0, 0, time.UTC)
+	a.now = func() time.Time { return day }
+	if n, err := a.SaveRuns(ctx, []model.ExportedRun{{Span: model.Span{Start: "2026-10-04T09:00:00Z", End: "2026-10-04T09:30:00Z"}, Metres: 5000, Seconds: 1740}}); n != 1 || err != nil {
+		t.Fatalf("export: %d %v", n, err)
+	}
+	if n, err := a.syncRuns(ctx, manyRuns(day.AddDate(0, 0, -20), 1)); n != 0 || err != nil {
+		t.Fatalf("an old run was taken: %d %v", n, err)
+	}
+	if n, err := a.syncRuns(ctx, manyRuns(day.AddDate(0, 0, -5), maxSynced+1)); n != 0 || err != nil {
+		t.Fatalf("too many at once: %d %v", n, err)
+	}
+	if n, err := a.syncRuns(ctx, manyRuns(day.AddDate(0, 0, -5), maxSynced)); n != maxSynced || err != nil {
+		t.Fatalf("as many as allowed: %d %v", n, err)
+	}
+	if n, err := a.syncRuns(ctx, manyRuns(day.AddDate(0, 0, -2), 1)); n != 0 || err != nil {
+		t.Fatalf("one more in a second report: %d %v", n, err)
+	}
+	if runs, err := a.Runs(ctx); err != nil || len(runs) != maxSynced+1 || runs[maxSynced].Date != "2026-10-04" {
+		t.Fatalf("runs left: %d %v", len(runs), err)
+	}
+}
+
+// manyRuns makes runs of 1.8 km, one an hour.
+func manyRuns(from time.Time, count int) []run.Step {
+	var steps []run.Step
+	for i := range count {
+		at := from.Add(time.Duration(i) * time.Hour).Unix()
+		steps = append(steps, run.Step{From: at, To: at + 600, Metres: 1800})
+	}
+	return steps
 }

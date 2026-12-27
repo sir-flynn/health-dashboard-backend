@@ -17,6 +17,10 @@ const (
 	pause = 120
 	// shortest leaves out running for the bus.
 	shortest = 1500.0
+	// longest and longStep are far more seconds than a real run or a real reading takes.
+	longest, longStep = 12 * 3600, 3600
+	// stood is how many seconds without any distance count as a stop, which is left out like a pause on the watch.
+	stood = 10
 )
 
 // Find picks the runs out of a day's walking and running. The steps must be in order.
@@ -49,12 +53,12 @@ func Find(steps []Step) []model.Run {
 	return runs
 }
 
-// tidy keeps one source for each moment, because a phone and a watch can both count the same steps.
+// tidy counts each moment once, because a phone and a watch can both count the same steps.
 func tidy(steps []Step) []Step {
 	out := make([]Step, 0, len(steps))
 	var covered int64
 	for _, s := range steps {
-		if s.From < covered || s.To < s.From {
+		if s.To < s.From || s.To-s.From > longStep || s.To < covered {
 			continue
 		}
 		if s.To == s.From { // It took less than a second.
@@ -63,32 +67,48 @@ func tidy(steps []Step) []Step {
 			}
 			continue
 		}
-		out = append(out, s)
-		covered = s.To
+		if s.From < covered {
+			s.Metres *= float64(s.To-covered) / float64(s.To-s.From)
+			s.From = covered
+		}
+		if s.To > s.From {
+			out = append(out, s)
+			covered = s.To
+		}
 	}
 	return out
 }
 
 // speed is the metres a second around one step. Low is the first step that can be near enough.
 func speed(steps []Step, low, i int) float64 {
-	metres, seconds := 0.0, int64(0)
+	if length := steps[i].To - steps[i].From; length >= 2*around {
+		return steps[i].Metres / float64(length)
+	}
+	from, to := steps[i].From-around, steps[i].To+around
+	metres, seconds := 0.0, 0.0
 	for _, s := range steps[low:] {
-		if s.From > steps[i].To+around {
+		if s.From > to {
 			break
 		}
-		metres += s.Metres
-		seconds += s.To - s.From
+		inside := float64(min(s.To, to) - max(s.From, from))
+		metres += s.Metres * inside / float64(s.To-s.From)
+		seconds += inside
 	}
-	return metres / float64(seconds)
+	return metres / seconds
 }
 
 func join(steps []Step) (model.Run, bool) {
 	r := model.Run{Start: steps[0].From, End: steps[len(steps)-1].To}
+	r.Seconds = r.End - r.Start
+	last := r.Start
 	for _, s := range steps {
 		r.Metres += s.Metres
+		if stop := s.From - last; stop > stood {
+			r.Seconds -= stop
+		}
+		last = s.To
 	}
-	r.Seconds = r.End - r.Start
-	return r, r.Metres >= shortest && plausible(r)
+	return r, r.Metres >= shortest && r.End-r.Start <= longest && plausible(r)
 }
 
 func plausible(r model.Run) bool {

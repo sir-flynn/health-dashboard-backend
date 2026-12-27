@@ -52,12 +52,13 @@ func Latest(runs []model.Run, unit string) string {
 	return text + " " + direction(same)
 }
 
-// alikeTo gives the seconds of every run over about the same distance, oldest first.
+// alikeTo gives the time of every run over about the same distance, oldest first.
+// Each is scaled to the distance of the last one, so a slightly shorter run does not look faster.
 func alikeTo(last model.Run, runs []model.Run) []float64 {
 	var out []float64
 	for _, r := range runs {
 		if math.Abs(r.Metres-last.Metres) <= alike*last.Metres {
-			out = append(out, float64(r.Seconds))
+			out = append(out, float64(r.Seconds)*last.Metres/r.Metres)
 		}
 	}
 	return out

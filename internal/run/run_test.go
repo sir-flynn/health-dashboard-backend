@@ -45,10 +45,49 @@ func TestFindCountsTwoSourcesOnce(t *testing.T) {
 	watch, _ := move(nil, 0, 1700, 3)
 	var both []Step
 	for _, s := range watch {
-		both = append(both, s, s)
+		both = append(both, s, Step{From: s.From + 2, To: s.To + 2, Metres: s.Metres})
 	}
-	if runs := Find(both); len(runs) != 1 || math.Abs(runs[0].Metres-5100) > 1 {
+	if runs := Find(both); len(runs) != 1 || math.Abs(runs[0].Metres-5100) > 10 {
 		t.Fatalf("runs: %+v", runs)
+	}
+}
+
+func TestFindWithLongReadingsBesideShortOnes(t *testing.T) {
+	for _, c := range []struct{ running, walking int64 }{{3, 180}, {3, 600}, {5, 300}, {600, 300}, {600, 600}, {60, 5}} {
+		var steps []Step
+		at := int64(0)
+		add := func(seconds, step int64, speed float64) {
+			for end := at + seconds; at < end; {
+				next := min(at+step, end)
+				steps = append(steps, Step{From: at, To: next, Metres: speed * float64(next-at)})
+				at = next
+			}
+		}
+		add(1200, c.walking, 1.3)
+		add(1700, c.running, 2.94)
+		add(1200, c.walking, 1.3)
+		runs := Find(steps)
+		if len(runs) != 1 || math.Abs(runs[0].Metres-4998) > 60 || math.Abs(float64(runs[0].Seconds)-1700) > 40 {
+			t.Errorf("%+v: %+v", c, runs)
+		}
+	}
+}
+
+func TestFindLeavesOutStops(t *testing.T) {
+	steps, at := move(nil, 0, 850, 3)
+	steps, _ = move(steps, at+100, 850, 3)
+	if runs := Find(steps); len(runs) != 1 || runs[0].Seconds != 1700 || runs[0].End != 1800 {
+		t.Fatalf("runs: %+v", runs)
+	}
+}
+
+func TestFindRefusesNonsense(t *testing.T) {
+	if runs := Find([]Step{{From: 0, To: 40_000_000, Metres: 80_000_000}}); len(runs) != 0 {
+		t.Fatalf("one endless reading: %+v", runs)
+	}
+	steps, _ := move(nil, 0, longest+3600, 2.5)
+	if runs := Find(steps); len(runs) != 0 {
+		t.Fatalf("a run longer than half a day: %+v", runs)
 	}
 }
 
@@ -110,7 +149,7 @@ func TestLatest(t *testing.T) {
 	runs := func(seconds ...int64) []model.Run {
 		var out []model.Run
 		for i, s := range seconds {
-			out = append(out, model.Run{Start: int64(i) * 604800, Metres: 5000 + float64(i), Seconds: s})
+			out = append(out, model.Run{Start: int64(i) * 604800, Metres: 5000, Seconds: s})
 		}
 		return out
 	}
@@ -126,6 +165,8 @@ func TestLatest(t *testing.T) {
 		{"improving", runs(1800, 1790, 1810, 1750, 1700, 1720), "kg", "5.0 km in 28:40. Best 28:20. Getting faster."},
 		{"steady", runs(1700, 1705, 1700, 1702, 1701, 1703), "kg", "5.0 km in 28:23. Best 28:20. Holding steady."},
 		{"other distance", append([]model.Run{{Metres: 10000, Seconds: 3700}}, runs(1711)...), "kg", "5.0 km in 28:31."},
+		{"shorter but slower", []model.Run{{Metres: 5000, Seconds: 1680}, {Metres: 4800, Seconds: 1640}}, "kg", "4.8 km in 27:20. Best 26:53. 0:27 slower than the time before."},
+		{"same pace, longer", []model.Run{{Metres: 4900, Seconds: 1666}, {Metres: 5100, Seconds: 1734}}, "kg", "5.1 km in 28:54. Your best yet. About the same as the time before."},
 		{"over an hour", []model.Run{{Metres: 12000, Seconds: 3905}}, "kg", "12.0 km in 1:05:05."},
 	} {
 		if got := Latest(c.runs, c.unit); got != c.want {
