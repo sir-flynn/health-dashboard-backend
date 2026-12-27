@@ -40,6 +40,7 @@ func TestRestLearnsFromTheRestTaken(t *testing.T) {
 		{"fading over the session", rested(18, [3]int{10, 2, 0}, [3]int{10, 1, 120}, [3]int{10, 0, 120}), 120, 135},
 		{"four or more left on every set", rested(18, [3]int{10, 4, 0}, [3]int{10, 4, 120}), 120, 120},
 		{"a first set that was not a full effort", rested(18, [3]int{8, 0, 0}, [3]int{9, 1, 150}, [3]int{9, 0, 120}), 120, 125},
+		{"reps that climb set by set", rested(18, [3]int{8, 0, 0}, [3]int{9, 0, 120}, [3]int{10, 0, 120}), 120, 120},
 		{"a drop from four or more", rested(18, [3]int{9, 4, 0}, [3]int{9, 1, 120}), 120, 120},
 	}
 	for _, c := range cases {
@@ -57,8 +58,25 @@ func TestMissedRepsNeverCutTheRest(t *testing.T) {
 	if got := Decide(in); got.RestSec != 120 || got.WeightKg >= in.PrescribedWeight {
 		t.Fatalf("rest %d at %v", got.RestSec, got.WeightKg)
 	}
+	in.Performed = rested(18, [3]int{10, 0, 0}, [3]int{9, 1, 45}, [3]int{7, 3, 45})
+	if got := Decide(in); got.RestSec < 120 {
+		t.Fatalf("only the last set fell short, and rest went to %d", got.RestSec)
+	}
+	in.Performed = rested(18, [3]int{7, 1, 0}, [3]int{7, 1, 120}, [3]int{7, 1, 120})
 	in.RepMin = 6 // The same sets inside the range.
 	if got := Decide(in); got.RestSec >= 120 {
+		t.Fatalf("rest %d", got.RestSec)
+	}
+}
+
+func TestAMissedHoldNeverCutsTheRest(t *testing.T) {
+	left := 1
+	in := Input{
+		ProgressMode: ModeSeconds, DurationSec: 45, DurationCap: 60, Sets: 2, Effort: EffortHard,
+		RestSec: 120, RestMin: 60, RestMax: 180,
+		Performed: []Set{{Seconds: 30, RIR: &left}, {Seconds: 30, RIR: &left, Rested: 120}},
+	}
+	if got := Decide(in); got.RestSec != 120 {
 		t.Fatalf("rest %d", got.RestSec)
 	}
 }

@@ -545,7 +545,7 @@
       "repCap": 12,
       "increment": 0,
       "restSec": 60,
-      "cue": "Lower back stays on the pad.",
+      "cue": "Curl your hips up at the top. Lower slowly, with your lower back on the pad.",
       "restMin": 45,
       "restMax": 90,
       "tempo": {"first": "lift", "lift": 1.5, "top": 0.5, "lower": 2.5, "rest": 0},
@@ -579,7 +579,7 @@
       "cue": "Straight line from head to heels. Stop the set if the hips drop.",
       "why": "3 sets. Time goes up 5 seconds whenever every set holds, until 60. After that a harder version beats a longer one.",
       "technique": [
-        "Put your elbows under your shoulders and your forearms flat on the floor.",
+        "Keep your forearms flat on the floor and your shoulders away from your ears.",
         "Squeeze your glutes and tuck your hips slightly, so your lower back is not sagging.",
         "Pull your elbows toward your toes, without moving them. It makes the hold harder and steadier.",
         "Look at the floor just ahead of your hands, and keep breathing.",

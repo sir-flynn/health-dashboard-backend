@@ -3,6 +3,7 @@ package progress
 import (
 	"fmt"
 	"math"
+	"slices"
 )
 
 const (
@@ -56,19 +57,35 @@ func adjustRest(out *Result, in Input) {
 	next := int(math.Round(learned/restRound) * restRound)
 	next = max(in.RestSec-restMove, min(next, in.RestSec+restMove))
 	next = max(in.RestMin, min(next, in.RestMax))
-	if next < in.RestSec && in.ProgressMode != ModeSeconds && short(in) {
-		return // The reps were missed, so this is no time to rest less.
+	if next < in.RestSec && missed(in) {
+		return // This is no time to rest less.
 	}
 	out.RestSec = next
 	switch {
 	case next > in.RestSec:
-		out.Summary += fmt.Sprintf(" %s, so rest goes up to %d seconds.", drop(in, gaps), next)
+		why := drop(in, gaps)
+		if why == "" {
+			why = "You needed longer to recover"
+		}
+		out.Summary += fmt.Sprintf(" %s, so rest goes up to %d seconds.", why, next)
 	case next < in.RestSec:
-		out.Summary += fmt.Sprintf(" The later sets held up, so rest comes down to %d seconds.", next)
+		why := "The later sets held up"
+		if drop(in, gaps) != "" {
+			why = "You recovered well for the rest you took"
+		}
+		out.Summary += fmt.Sprintf(" %s, so rest comes down to %d seconds.", why, next)
 	}
 }
 
-// drop says which set lost the most, because that is why the rest got longer.
+// missed says whether any set ended below its target.
+func missed(in Input) bool {
+	if in.ProgressMode == ModeSeconds {
+		return slices.ContainsFunc(in.Performed, func(s Set) bool { return s.Seconds < in.DurationSec })
+	}
+	return anyBelow(in)
+}
+
+// drop says which set lost the most. It is empty when none lost a whole rep or second.
 func drop(in Input, gaps []recovery) string {
 	worst := gaps[0]
 	for _, gap := range gaps {
@@ -81,7 +98,7 @@ func drop(in Input, gaps []recovery) string {
 		lost, unit = int(math.Round(worst.lost*holdStep)), "second"
 	}
 	if lost < 1 {
-		return "You needed longer to recover"
+		return ""
 	}
 	if lost > 1 {
 		unit += "s"
@@ -109,11 +126,11 @@ func bestScale(gaps []recovery, expected float64) float64 {
 
 func recoveries(in Input) []recovery {
 	var out []recovery
-	first := 0
+	first, kept := 0, 0 // kept is how many gaps came before the first set
 	for i := 1; i < len(in.Performed); i++ {
 		before, after := in.Performed[i-1], in.Performed[i]
 		if !almost(before.WeightKg, after.WeightKg) {
-			first = i
+			first, kept = i, len(out)
 			continue
 		}
 		fresh := in.Performed[first]
@@ -121,7 +138,7 @@ func recoveries(in Input) []recovery {
 			continue
 		}
 		if capacity(in, after)-capacity(in, fresh) >= lateStart {
-			first = i
+			first, out = i, out[:kept] // The gaps so far were measured against a weak start.
 			continue
 		}
 		// A very long gap was an interruption, and says nothing about the rest needed.
