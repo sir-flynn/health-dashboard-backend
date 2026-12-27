@@ -21,6 +21,7 @@ func newLog(t *testing.T) (context.Context, *repo.Memory, *App, model.Session) {
 		t.Fatal(err)
 	}
 	a := New(mem, time.UTC)
+	a.now = func() time.Time { return time.Date(2026, 11, 18, 8, 0, 0, 0, time.UTC) }
 	if _, err := a.SaveSetup(ctx, model.Setup{GymDays: []string{"monday", "wednesday", "friday"}, Plates: gymUnits["kg"].plates}, nil); err != nil {
 		t.Fatal(err)
 	}

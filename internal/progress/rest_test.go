@@ -3,6 +3,7 @@ package progress
 import (
 	"math"
 	"math/rand/v2"
+	"strings"
 	"testing"
 )
 
@@ -38,6 +39,7 @@ func TestRestLearnsFromTheRestTaken(t *testing.T) {
 		{"no times", rested(18, [3]int{11, 1, 0}, [3]int{7, 0, 0}), 120, 120},
 		{"fading over the session", rested(18, [3]int{10, 2, 0}, [3]int{10, 1, 120}, [3]int{10, 0, 120}), 120, 135},
 		{"four or more left on every set", rested(18, [3]int{10, 4, 0}, [3]int{10, 4, 120}), 120, 120},
+		{"a first set that was not a full effort", rested(18, [3]int{8, 0, 0}, [3]int{9, 1, 150}, [3]int{9, 0, 120}), 120, 125},
 		{"a drop from four or more", rested(18, [3]int{9, 4, 0}, [3]int{9, 1, 120}), 120, 120},
 	}
 	for _, c := range cases {
@@ -46,6 +48,26 @@ func TestRestLearnsFromTheRestTaken(t *testing.T) {
 				t.Fatalf("rest %d, want %d to %d", got, c.low, c.top)
 			}
 		})
+	}
+}
+
+func TestMissedRepsNeverCutTheRest(t *testing.T) {
+	in := restInput(rested(18, [3]int{7, 1, 0}, [3]int{7, 1, 120}, [3]int{7, 1, 120}))
+	in.Effort, in.RepMin, in.RepMax = EffortHard, 8, 10
+	if got := Decide(in); got.RestSec != 120 || got.WeightKg >= in.PrescribedWeight {
+		t.Fatalf("rest %d at %v", got.RestSec, got.WeightKg)
+	}
+	in.RepMin = 6 // The same sets inside the range.
+	if got := Decide(in); got.RestSec >= 120 {
+		t.Fatalf("rest %d", got.RestSec)
+	}
+}
+
+func TestALongerRestSaysWhy(t *testing.T) {
+	in := restInput(rested(18, [3]int{10, 3, 0}, [3]int{10, 0, 85}))
+	in.RestSec = 100
+	if got := Decide(in); got.RestSec <= 100 || !strings.Contains(got.Summary, "set 2 was 3 reps below set 1") {
+		t.Fatalf("rest %d: %s", got.RestSec, got.Summary)
 	}
 }
 

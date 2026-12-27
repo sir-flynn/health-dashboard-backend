@@ -1,11 +1,13 @@
 package app
 
 import (
+	"context"
 	"errors"
 	"testing"
 	"time"
 
 	"health-dashboard/internal/model"
+	"health-dashboard/internal/repo"
 )
 
 func TestRenamingAndRemovingAnOwnLift(t *testing.T) {
@@ -57,36 +59,36 @@ func TestRenamingAndRemovingAnOwnLift(t *testing.T) {
 	}
 }
 
-func TestANewLogHasMissedNothing(t *testing.T) {
-	ctx, _, a, s := newLog(t)
-	if err := a.Abandon(ctx, s.ID); err != nil {
+// weekAfterSetup sets up a new log on one day, and gives its week on another.
+func weekAfterSetup(t *testing.T, setUp, now time.Time) []model.GymDay {
+	t.Helper()
+	ctx, mem := context.Background(), repo.NewMemory()
+	if err := Seed(ctx, mem); err != nil {
 		t.Fatal(err)
 	}
-	a.now = func() time.Time { return time.Date(2026, 12, 26, 12, 0, 0, 0, time.UTC) }
+	a := New(mem, time.UTC)
+	a.now = func() time.Time { return setUp }
 	prog, err := a.SaveSetup(ctx, model.Setup{GymDays: []string{"monday", "wednesday", "friday"}, Plates: plates}, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, _, days := planWeek(prog, nil, a.Now()); days[0].State != gymPassed {
+	_, _, days := planWeek(prog, nil, now)
+	return days
+}
+
+func TestANewLogHasMissedNothing(t *testing.T) {
+	saturday := time.Date(2026, 12, 26, 12, 0, 0, 0, time.UTC)
+	if days := weekAfterSetup(t, saturday, saturday); days[0].State != gymPassed {
 		t.Errorf("monday is %q", days[0].State)
 	}
-	if _, _, days := planWeek(prog, nil, a.Now().AddDate(0, 0, 7)); days[0].State != gymMissed {
+	if days := weekAfterSetup(t, saturday, saturday.AddDate(0, 0, 7)); days[0].State != gymMissed {
 		t.Errorf("a week later monday is %q", days[0].State)
 	}
 }
 
 func TestTheFirstWeekStillMissesWhatCameAfterSetup(t *testing.T) {
-	ctx, _, a, s := newLog(t)
-	if err := a.Abandon(ctx, s.ID); err != nil {
-		t.Fatal(err)
-	}
 	tuesday := time.Date(2026, 12, 22, 12, 0, 0, 0, time.UTC)
-	a.now = func() time.Time { return tuesday }
-	prog, err := a.SaveSetup(ctx, model.Setup{GymDays: []string{"monday", "wednesday", "friday"}, Plates: plates}, nil)
-	if err != nil {
-		t.Fatal(err)
-	}
-	_, _, days := planWeek(prog, nil, tuesday.AddDate(0, 0, 2))
+	days := weekAfterSetup(t, tuesday, tuesday.AddDate(0, 0, 2))
 	if days[0].State != gymPassed || days[1].State != gymMissed {
 		t.Errorf("monday is %q and wednesday %q", days[0].State, days[1].State)
 	}

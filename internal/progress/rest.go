@@ -20,6 +20,8 @@ const (
 	shortestRest = 20
 	// restRound keeps the rest to a round number of seconds.
 	restRound = 5.0
+	// lateStart is how many reps a later set has to beat the first one by, to show that the first was not a full effort.
+	lateStart = 2.0
 )
 
 // restPerRecovery is how many recovery times a rest needs before only the allowed loss remains.
@@ -27,6 +29,8 @@ var restPerRecovery = math.Log(usualUse / lossAllowed)
 
 // recovery is what one gap between two sets showed.
 type recovery struct {
+	from int     // the set that showed the full capacity
+	to   int     // the set after the rest
 	rest float64 // seconds taken
 	used float64 // reps of capacity missing as the rest began
 	lost float64 // reps of capacity still missing when it ended
@@ -36,7 +40,7 @@ type recovery struct {
 // adjustRest learns the rest from how much came back in the time really taken.
 //
 // A set's capacity is the reps done plus the reps left, and the first set shows
-// the full capacity. Later sets are compared with that one, because tiredness
+// the full capacity, unless a later one clearly beats it. Later sets are compared with that one, because tiredness
 // adds up. What is missing when a rest begins fades as
 // used * exp(-rest / recovery time). The recovery time that fits the session
 // best, weighed against the one behind the current rest, gives the next rest.
@@ -52,13 +56,37 @@ func adjustRest(out *Result, in Input) {
 	next := int(math.Round(learned/restRound) * restRound)
 	next = max(in.RestSec-restMove, min(next, in.RestSec+restMove))
 	next = max(in.RestMin, min(next, in.RestMax))
+	if next < in.RestSec && in.ProgressMode != ModeSeconds && short(in) {
+		return // The reps were missed, so this is no time to rest less.
+	}
 	out.RestSec = next
 	switch {
 	case next > in.RestSec:
-		out.Summary += fmt.Sprintf(" You needed longer to recover, so rest goes up to %d seconds.", next)
+		out.Summary += fmt.Sprintf(" %s, so rest goes up to %d seconds.", drop(in, gaps), next)
 	case next < in.RestSec:
-		out.Summary += fmt.Sprintf(" You recovered quickly, so rest comes down to %d seconds.", next)
+		out.Summary += fmt.Sprintf(" The later sets held up, so rest comes down to %d seconds.", next)
 	}
+}
+
+// drop says which set lost the most, because that is why the rest got longer.
+func drop(in Input, gaps []recovery) string {
+	worst := gaps[0]
+	for _, gap := range gaps {
+		if gap.lost > worst.lost {
+			worst = gap
+		}
+	}
+	lost, unit := int(math.Round(worst.lost)), "rep"
+	if in.ProgressMode == ModeSeconds {
+		lost, unit = int(math.Round(worst.lost*holdStep)), "second"
+	}
+	if lost < 1 {
+		return "You needed longer to recover"
+	}
+	if lost > 1 {
+		unit += "s"
+	}
+	return fmt.Sprintf("Counting what you had left, set %d was %d %s below set %d", worst.to+1, lost, unit, worst.from+1)
 }
 
 // bestScale finds how many times longer or shorter the recovery time is than expected.
@@ -92,6 +120,10 @@ func recoveries(in Input) []recovery {
 		if fresh.RIR == nil || before.RIR == nil || after.RIR == nil {
 			continue
 		}
+		if capacity(in, after)-capacity(in, fresh) >= lateStart {
+			first = i
+			continue
+		}
 		// A very long gap was an interruption, and says nothing about the rest needed.
 		if after.Rested < shortestRest || after.Rested > 2*in.RestMax {
 			continue
@@ -107,6 +139,8 @@ func recoveries(in Input) []recovery {
 		// People judge the reps left less well when the set is far from the limit.
 		spread := 1 + 0.25*float64(max(*before.RIR, *after.RIR))
 		out = append(out, recovery{
+			from: first,
+			to:   i,
 			rest: float64(after.Rested),
 			used: used,
 			lost: capacity(in, fresh) - capacity(in, after),

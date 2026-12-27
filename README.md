@@ -15,7 +15,7 @@ Every set is rated by reps left in reserve (0 to 4, where 4 means four or more).
 - Solid holds the weight and adds a rep, unless every set is at the top of the range.
 - Hard below the range drops one step.
 - A rough day never adds weight.
-- Rest is learned from how much came back in the rest really taken, and moves by 30 seconds at most. Only sets run by the pacer count.
+- Rest is learned from how much came back in the rest really taken, and moves by 30 seconds at most. It is never cut after a lift where the reps were missed. Only sets run by the pacer count.
 - A plank gains 5 seconds when every set holds. At 60 seconds it moves to a harder version.
 
 ## Apple Health

@@ -66,6 +66,13 @@
       "warmSets": 1,
       "tempo": {"first": "lower", "lift": 1.5, "top": 0.5, "lower": 3, "rest": 0.5},
       "why": "3 sets. With leg curls that gives hamstrings 6 sets on the lower body day.",
+      "technique": [
+        "Stand tall with the bar against your thighs and a soft bend in the knees. Keep that same bend all the way.",
+        "Push your hips straight back, as if closing a car door behind you. The bar slides down your legs.",
+        "Keep your back flat and your neck in line with it. If your back starts to round, that is the bottom.",
+        "Stop when your hamstrings are tight, usually just below the knee. Going to the floor is not the aim.",
+        "Drive your hips forward to stand up. Finish tall, without leaning back."
+      ],
       "planSets": 3
     },
     {
@@ -89,6 +96,12 @@
       "warmSets": 1,
       "tempo": {"first": "lift", "lift": 1.5, "top": 0.5, "lower": 3, "rest": 0.5},
       "why": "3 sets. 2 on the lighter full body day.",
+      "technique": [
+        "Line your knees up with the pivot, with the roller just above your heels.",
+        "Press your hips into the pad the whole time. If they lift, the weight is too heavy.",
+        "Curl as far as you can and squeeze for a moment.",
+        "Lower slowly until your legs are almost straight, and do not let the stack touch."
+      ],
       "note": "The steps on this stack are large for a small muscle. Reach the top of the range on every set first.",
       "planSets": 3
     },
@@ -111,6 +124,12 @@
       "warmSets": 1,
       "cue": "Knees almost straight. Let the heels drop right back, then press through the big toe.",
       "why": "3 sets. Keeping the knees almost straight matters, because the larger calf muscle hardly grows with them bent.",
+      "technique": [
+        "Put the balls of your feet on the edge of the plate, with your heels free.",
+        "Let your heels drop until you feel a full stretch, and wait there for a moment.",
+        "Press through your big toe and go as high as you can.",
+        "Keep your knees at the same slight bend. Do not bounce out of the bottom."
+      ],
       "weights": [4.5, 11, 18, 25, 32, 39, 45, 52, 59, 66, 73, 79, 86, 93, 100, 107, 113, 120, 127, 134],
       "tempo": {"first": "lift", "lift": 1, "top": 1, "lower": 2, "rest": 1},
       "planSets": 3
@@ -138,6 +157,13 @@
       "swapGroup": "flat-bench",
       "swapLabel": "Smith",
       "why": "3 sets. Two or three chest lifts a week add up quickly, so more is not needed.",
+      "technique": [
+        "Set the bench so the bar comes down to your lower chest.",
+        "Pull your shoulder blades back and down, and keep them there.",
+        "Keep your elbows at about 45 to 70 degrees from your body, not straight out.",
+        "Touch your chest lightly, then press. Keep your wrists stacked over your elbows.",
+        "Set the safety stops just below your chest before the first set."
+      ],
       "planSets": 3
     },
     {
@@ -160,6 +186,13 @@
       "cue": "Feet planted, shoulder blades back. Use a spotter or safety arms.",
       "note": "The free bar has to be balanced, and its own weight counts too.",
       "why": "3 sets. Two or three chest lifts a week add up quickly, so more is not needed.",
+      "technique": [
+        "Lie with your eyes under the bar and your feet flat on the floor.",
+        "Pull your shoulder blades back and down, and keep them there.",
+        "Lower the bar to your lower chest, with your elbows at about 45 to 70 degrees from your body.",
+        "Press up and slightly back, so the bar ends over your shoulders.",
+        "Set the safety arms just below your chest, or ask someone to spot you."
+      ],
       "barKg": 20,
       "tempo": {"first": "lower", "lift": 1.5, "top": 0.5, "lower": 2.5, "rest": 0.5},
       "swapGroup": "flat-bench",
@@ -187,6 +220,12 @@
       "warmSets": 2,
       "tempo": {"first": "lift", "lift": 1.5, "top": 0.5, "lower": 2.5, "rest": 0.5},
       "why": "3 sets. Two or three chest lifts a week add up quickly, so more is not needed.",
+      "technique": [
+        "Set the seat so the handles start level with your upper chest.",
+        "Keep your back and hips on the pad, with your shoulder blades back.",
+        "Press without shrugging your shoulders up to your ears.",
+        "Stop just before your elbows lock, then lower until you feel a stretch across your chest."
+      ],
       "planSets": 3
     },
     {
@@ -212,6 +251,12 @@
       "swapGroup": "row",
       "swapLabel": "Row machine",
       "why": "3 sets. The back is trained on every gym day.",
+      "technique": [
+        "Set the chest pad, if there is one, so you can only just reach the handles.",
+        "Start each rep by pulling your shoulders back, then bring your elbows toward your hips.",
+        "Keep your body still. If you have to lean back to finish a rep, go down a pin.",
+        "Squeeze your shoulder blades together for a moment, then let your arms go almost straight."
+      ],
       "planSets": 3
     },
     {
@@ -234,6 +279,12 @@
       "cue": "Low pulley, sit tall, feet braced. Elbows toward your hips. Do not rock.",
       "note": "Kept separate from the row machine, so its number stands alone. There is no chest pad here, so your trunk has to hold you still.",
       "why": "3 sets. The back is trained on every gym day.",
+      "technique": [
+        "Sit tall with a slight bend in your knees and your feet braced.",
+        "Start each rep by pulling your shoulders back, then bring your elbows toward your hips.",
+        "Keep your body still. Rocking back turns it into a lower back lift.",
+        "Let your shoulders reach forward a little at the end, without rounding your back."
+      ],
       "weights": [4.5, 9, 14, 18, 23, 27, 32, 36, 41, 45, 50, 54, 59, 64, 68, 73, 77, 82, 86, 91],
       "tempo": {"first": "lift", "lift": 1.5, "top": 1, "lower": 2.5, "rest": 0.5},
       "swapGroup": "row",
@@ -261,6 +312,12 @@
       "warmSets": 1,
       "tempo": {"first": "lift", "lift": 1.5, "top": 0.5, "lower": 2.5, "rest": 0.5},
       "why": "3 sets. Adding reps comes before adding sets here.",
+      "technique": [
+        "Start from a full hang, with your hands just wider than your shoulders.",
+        "Pull your shoulder blades down first, then drive your elbows to your ribs.",
+        "Brace your stomach so your legs do not swing.",
+        "Lower all the way under control. Half reps do not count toward the target."
+      ],
       "planSets": 3
     },
     {
@@ -285,6 +342,12 @@
       "warmSets": 1,
       "tempo": {"first": "lift", "lift": 1.5, "top": 0.5, "lower": 2.5, "rest": 0.5},
       "why": "3 sets. Every chest press also works the front of the shoulder.",
+      "technique": [
+        "Set the seat so the handles start at about shoulder height.",
+        "Keep your back on the pad and your ribs down. If your back arches, go down a pin.",
+        "Press up without shrugging, and stop just before your elbows lock.",
+        "Lower until your hands are level with your ears or shoulders, as far as is comfortable."
+      ],
       "planSets": 3
     },
     {
@@ -311,6 +374,12 @@
       "swapLabel": "Seated machine",
       "note": "Do not compare this number with the cables. The machine holds you still and works through a lever, so it always reads far higher.",
       "why": "3 sets. This finishes the chest after the presses.",
+      "technique": [
+        "Set the seat so your hands are level with the middle of your chest.",
+        "Keep a slight bend in your elbows, and do not let it change.",
+        "Bring your hands together by squeezing your chest, and wait there for a moment.",
+        "Open only until you feel a stretch. Stop sooner if the front of your shoulder pinches."
+      ],
       "planSets": 3
     },
     {
@@ -333,6 +402,12 @@
       "cue": "One foot forward, soft elbows, hands meet in front of the chest.",
       "note": "Weight on each cable. It feels heavier than the machine because nothing holds you still and the cable pulls all the way through.",
       "why": "3 sets. This finishes the chest after the presses.",
+      "technique": [
+        "Set both pulleys to the same height, and step forward until the cables are tight.",
+        "Keep one foot in front, your chest up and your body still.",
+        "Keep a slight bend in your elbows, and bring your hands together in an arc, like hugging a tree.",
+        "Let your arms open slowly until your hands are level with your chest."
+      ],
       "weights": [1.1, 3.4, 5.7, 7.9, 10.2, 12.5, 14.7, 17.0, 19.3, 21.5, 23.8, 26.1, 28.3, 30.6, 32.9, 35.2, 37.4, 39.7, 42.0, 44.2],
       "tempo": {"first": "lift", "lift": 1.5, "top": 1, "lower": 2.5, "rest": 0.5},
       "swapGroup": "fly",
@@ -360,6 +435,12 @@
       "swapGroup": "triceps",
       "swapLabel": "Cable crossover",
       "why": "2 sets is enough, because every press works the triceps too.",
+      "technique": [
+        "Stand close to the cable with your elbows pinned to your sides.",
+        "Push down until your arms are straight, and squeeze for a moment.",
+        "Let your hands come up to about chest height. If your elbows move forward, stop there.",
+        "Do not lean your weight over the bar. If you need to, go down a pin."
+      ],
       "planSets": 2
     },
     {
@@ -380,6 +461,12 @@
       "cue": "Elbows pinned to your sides. Only the forearms move.",
       "note": "A different pulley can halve the number for the same effort, so each stack keeps its own.",
       "why": "2 sets is enough, because every press works the triceps too.",
+      "technique": [
+        "Stand close to the cable with your elbows pinned to your sides.",
+        "Push down until your arms are straight, and squeeze for a moment.",
+        "Let your hands come up to about chest height. If your elbows move forward, stop there.",
+        "Do not lean your weight over the bar. If you need to, go down a pin."
+      ],
       "weights": [1.1, 3.4, 5.7, 7.9, 10.2, 12.5, 14.7, 17.0, 19.3, 21.5, 23.8, 26.1, 28.3, 30.6, 32.9, 35.2, 37.4, 39.7, 42.0, 44.2],
       "tempo": {"first": "lift", "lift": 1.5, "top": 0.5, "lower": 2.5, "rest": 0.5},
       "swapGroup": "triceps",
@@ -407,6 +494,12 @@
       "swapGroup": "curl",
       "swapLabel": "Barbell",
       "why": "3 sets. Biceps only get direct work on the upper body days.",
+      "technique": [
+        "Stand tall with your elbows by your sides, and keep them there.",
+        "Curl without swinging your hips or leaning back.",
+        "Squeeze at the top, then lower for 2 to 3 seconds.",
+        "Go all the way down until your arms are almost straight."
+      ],
       "planSets": 3
     },
     {
@@ -426,6 +519,12 @@
       "restMax": 120,
       "cue": "Pulley at the bottom, elbows still. Lower it all the way.",
       "why": "3 sets. Biceps only get direct work on the upper body days.",
+      "technique": [
+        "Set the pulley at the bottom, and take a small step back so the cable stays tight.",
+        "Keep your elbows by your sides and your body still.",
+        "Squeeze at the top, then lower for 2 to 3 seconds.",
+        "Go all the way down until your arms are almost straight."
+      ],
       "weights": [4.5, 9, 14, 18, 23, 27, 32, 36, 41, 45, 50, 54, 59, 64, 68, 73, 77, 82, 86, 91],
       "tempo": {"first": "lift", "lift": 1.5, "top": 0.5, "lower": 2.5, "rest": 0.5},
       "swapGroup": "curl",
@@ -451,6 +550,13 @@
       "restMax": 90,
       "tempo": {"first": "lift", "lift": 1.5, "top": 0.5, "lower": 2.5, "rest": 0},
       "why": "2 sets. The plank covers the rest of the core work.",
+      "technique": [
+        "Press your lower back into the pad and brace your stomach before you lift.",
+        "Raise your legs without a swing. If you need a swing to get up, bend your knees more.",
+        "At the top, curl your hips up off the pad. That is the part your abs do, so make it slow and not a bounce.",
+        "Lower for 2 to 3 seconds, and stop before your back comes off the pad.",
+        "Follow the pacer from the first rep. It takes the swing out."
+      ],
       "planSets": 2
     },
     {
@@ -472,6 +578,13 @@
       "restMax": 120,
       "cue": "Straight line from head to heels. Stop the set if the hips drop.",
       "why": "3 sets. Time goes up 5 seconds whenever every set holds, until 60. After that a harder version beats a longer one.",
+      "technique": [
+        "Put your elbows under your shoulders and your forearms flat on the floor.",
+        "Squeeze your glutes and tuck your hips slightly, so your lower back is not sagging.",
+        "Pull your elbows toward your toes, without moving them. It makes the hold harder and steadier.",
+        "Look at the floor just ahead of your hands, and keep breathing.",
+        "Stop when your hips drop or your lower back takes over. A clean 40 seconds beats a loose 60."
+      ],
       "stages": [
         {"name": "Plank", "cue": "Straight line from head to heels. Stop the set if the hips drop.", "startSec": 45},
         {"name": "Long-lever plank", "cue": "Elbows a hand's length in front of your shoulders. Everything else stays the same.", "startSec": 30},
