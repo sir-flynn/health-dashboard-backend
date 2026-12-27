@@ -10,8 +10,10 @@ Parameters:
 Resources:
   Certificate:
     Type: AWS::CertificateManager::Certificate
+    UpdateReplacePolicy: Retain # The site still uses the old one until the next stack is updated.
     Properties:
       DomainName: !Ref DomainName
+      KeyAlgorithm: EC_secp384r1 # Chrome stops trusting P-256 certificate authorities in March 2027.
       ValidationMethod: DNS
       DomainValidationOptions:
         - DomainName: !Ref DomainName

@@ -284,7 +284,7 @@ Resources:
           - OwnDomain
           - AcmCertificateArn: !Ref CertificateArn
             SslSupportMethod: sni-only
-            MinimumProtocolVersion: TLSv1.2_2021
+            MinimumProtocolVersion: TLSv1.2_2025
           - CloudFrontDefaultCertificate: true
         Origins:
           - Id: site
