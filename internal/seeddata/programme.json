@@ -161,6 +161,7 @@
       "technique": [
         "Set the bench so the bar comes down to your lower chest.",
         "Pull your shoulder blades back and down, and keep them there.",
+        "Hold the bar a little wider than your shoulders. At the bottom, your hands are outside your shoulders and your forearms point straight up.",
         "Keep your elbows at about 45 to 70 degrees from your body, not straight out.",
         "Touch your chest lightly, then press. Keep your wrists stacked over your elbows.",
         "Set the safety stops just below your chest before the first set."
@@ -190,6 +191,7 @@
       "technique": [
         "Lie with your eyes under the bar and your feet flat on the floor.",
         "Pull your shoulder blades back and down, and keep them there.",
+        "Hold the bar a little wider than your shoulders. At the bottom, your hands are outside your shoulders and your forearms point straight up.",
         "Lower the bar to your lower chest, with your elbows at about 45 to 70 degrees from your body.",
         "Press up and slightly back, so the bar ends over your shoulders.",
         "Set the safety arms just below your chest, or ask someone to spot you."
@@ -549,12 +551,13 @@
       "cue": "Curl your hips up at the top. Lower slowly, with your lower back on the pad.",
       "restMin": 45,
       "restMax": 90,
-      "tempo": {"first": "lift", "lift": 1.5, "top": 0.5, "lower": 2.5, "rest": 0},
+      "tempo": {"first": "lift", "lift": 1.5, "top": 1, "lower": 2.5, "rest": 0, "topWord": "Curl up"},
       "why": "2 sets. The plank covers the rest of the core work.",
       "technique": [
         "Press your lower back into the pad and brace your stomach before you lift.",
         "Raise your legs without a swing. If you need a swing to get up, bend your knees more.",
-        "At the top, curl your hips up off the pad. That is the part your abs do, so make it slow and not a bounce.",
+        "When the pacer says Curl up, curl your hips slowly off the pad. A few centimetres is enough: your tailbone lifts, not your whole back.",
+        "Stop curling when it says Lower. If you had to bounce, curl less.",
         "Lower for 2 to 3 seconds, and stop before your back comes off the pad.",
         "Follow the pacer from the first rep. It takes the swing out."
       ],
@@ -592,6 +595,171 @@
         {"name": "Long-lever plank, hips tucked", "cue": "Elbows forward, glutes squeezed hard, belt buckle pulled towards your ribs.", "startSec": 30}
       ],
       "planSets": 3
+    },
+    {
+      "id": "chin-tuck",
+      "name": "Chin tuck",
+      "muscle": "Neck",
+      "loadMode": "bodyweight",
+      "progressMode": "reps",
+      "weightKg": 0,
+      "sets": 2,
+      "minSets": 1,
+      "repMin": 8,
+      "repMax": 12,
+      "repCap": 15,
+      "increment": 0,
+      "restSec": 45,
+      "restMin": 30,
+      "restMax": 90,
+      "cue": "Slide your chin straight back. Look ahead, not down. Stop if you feel dizzy.",
+      "tempo": {"first": "lift", "lift": 1, "top": 3, "lower": 1, "rest": 0.5, "topWord": "Hold", "liftWord": "Slide back", "lowerWord": "Ease off"},
+      "why": "2 sets. It works the deep muscles at the front of your neck, and warms you up for the rest.",
+      "technique": [
+        "Sit or stand tall, and look straight ahead.",
+        "Slide your chin straight back, as if making a double chin.",
+        "Hold while the pacer says Hold, then ease off.",
+        "Stop if you feel dizzy, get tingling in an arm, or it hurts."
+      ],
+      "planSets": 2
+    },
+    {
+      "id": "neck-curl",
+      "name": "Neck curl, lying",
+      "muscle": "Neck",
+      "loadMode": "bodyweight",
+      "progressMode": "reps",
+      "weightKg": 0,
+      "sets": 2,
+      "minSets": 1,
+      "repMin": 10,
+      "repMax": 15,
+      "repCap": 20,
+      "increment": 0,
+      "restSec": 45,
+      "restMin": 30,
+      "restMax": 90,
+      "cue": "Chin in first, then lift. Slow all the way.",
+      "tempo": {"first": "lift", "lift": 1.5, "top": 0.5, "lower": 2.5, "rest": 0.5, "liftWord": "Lift"},
+      "why": "2 sets. This builds the front of your neck.",
+      "technique": [
+        "Lie on your back with your knees bent.",
+        "Tuck your chin in, then curl your head up until you can see your knees.",
+        "Lower slowly, and keep your chin tucked until your head is down.",
+        "If your chin pokes forward, end the set there.",
+        "Stop if you feel dizzy, get tingling in an arm, or it hurts."
+      ],
+      "planSets": 2
+    },
+    {
+      "id": "neck-extension",
+      "name": "Neck extension, lying",
+      "muscle": "Neck",
+      "loadMode": "bodyweight",
+      "progressMode": "reps",
+      "weightKg": 0,
+      "sets": 2,
+      "minSets": 1,
+      "repMin": 10,
+      "repMax": 15,
+      "repCap": 20,
+      "increment": 0,
+      "restSec": 45,
+      "restMin": 30,
+      "restMax": 90,
+      "cue": "Lift until your head is level with your back, and no higher.",
+      "tempo": {"first": "lift", "lift": 1.5, "top": 0.5, "lower": 2.5, "rest": 0.5, "liftWord": "Lift"},
+      "why": "2 sets. This is the lift with the best evidence for a thicker neck.",
+      "technique": [
+        "Lie face down with your head hanging just off the end of the bed.",
+        "Lift your head until it is in line with your back. Do not look up at the ceiling.",
+        "Lower slowly, to where it is still comfortable.",
+        "Stop if you feel dizzy, get tingling in an arm, or it hurts."
+      ],
+      "planSets": 2
+    },
+    {
+      "id": "neck-side-left",
+      "name": "Side neck raise, left",
+      "muscle": "Neck",
+      "loadMode": "bodyweight",
+      "progressMode": "reps",
+      "weightKg": 0,
+      "sets": 2,
+      "minSets": 1,
+      "repMin": 10,
+      "repMax": 15,
+      "repCap": 20,
+      "increment": 0,
+      "restSec": 45,
+      "restMin": 30,
+      "restMax": 90,
+      "cue": "Ear to the ceiling, face to the front.",
+      "tempo": {"first": "lift", "lift": 1.5, "top": 0.5, "lower": 2.5, "rest": 0.5, "liftWord": "Lift"},
+      "why": "2 sets each side. This fills out the sides of your neck.",
+      "technique": [
+        "Lie on your right side with your head hanging just off the end of the bed, or on the floor with your arm out of the way.",
+        "Lift your ear towards the ceiling, without turning your face.",
+        "Lower slowly, to where it is still comfortable.",
+        "Keep your shoulders still.",
+        "Stop if you feel dizzy, get tingling in an arm, or it hurts."
+      ],
+      "planSets": 2
+    },
+    {
+      "id": "neck-side-right",
+      "name": "Side neck raise, right",
+      "muscle": "Neck",
+      "loadMode": "bodyweight",
+      "progressMode": "reps",
+      "weightKg": 0,
+      "sets": 2,
+      "minSets": 1,
+      "repMin": 10,
+      "repMax": 15,
+      "repCap": 20,
+      "increment": 0,
+      "restSec": 45,
+      "restMin": 30,
+      "restMax": 90,
+      "cue": "Ear to the ceiling, face to the front.",
+      "tempo": {"first": "lift", "lift": 1.5, "top": 0.5, "lower": 2.5, "rest": 0.5, "liftWord": "Lift"},
+      "why": "2 sets each side. This fills out the sides of your neck.",
+      "technique": [
+        "Lie on your left side with your head hanging just off the end of the bed, or on the floor with your arm out of the way.",
+        "Lift your ear towards the ceiling, without turning your face.",
+        "Lower slowly, to where it is still comfortable.",
+        "Keep your shoulders still.",
+        "Stop if you feel dizzy, get tingling in an arm, or it hurts."
+      ],
+      "planSets": 2
+    },
+    {
+      "id": "jaw-opening",
+      "name": "Jaw opening against your hand",
+      "muscle": "Jaw",
+      "loadMode": "bodyweight",
+      "progressMode": "reps",
+      "weightKg": 0,
+      "sets": 2,
+      "minSets": 1,
+      "repMin": 8,
+      "repMax": 12,
+      "repCap": 15,
+      "increment": 0,
+      "restSec": 45,
+      "restMin": 30,
+      "restMax": 90,
+      "cue": "Light pressure only. Skip this one if your jaw clicks or aches, or if you grind your teeth.",
+      "tempo": {"first": "lift", "lift": 1, "top": 3, "lower": 1, "rest": 0.5, "topWord": "Hold", "liftWord": "Open", "lowerWord": "Close"},
+      "why": "2 sets. It works the muscles under your chin. It will not take fat off there: only losing body fat does.",
+      "technique": [
+        "Sit tall, and put your fist under your chin.",
+        "Open your mouth slowly while your fist pushes back lightly.",
+        "Open about two fingers wide, hold, then close slowly.",
+        "Stop if your jaw clicks, locks or hurts, and leave this one out next time."
+      ],
+      "planSets": 2
     }
   ],
   "days": [
@@ -657,6 +825,21 @@
         {"exerciseId": "triceps"},
         {"exerciseId": "leg-raise"},
         {"exerciseId": "plank"}
+      ]
+    },
+    {
+      "id": "home-neck",
+      "title": "Neck and jaw",
+      "detail": "Up to 3 days a week, with a day off between. Stop each set with 2 or 3 reps left. If you have had a neck injury, ask a doctor first.",
+      "minutes": "15–20 min",
+      "home": true,
+      "slots": [
+        {"exerciseId": "chin-tuck"},
+        {"exerciseId": "neck-curl"},
+        {"exerciseId": "neck-extension"},
+        {"exerciseId": "neck-side-left"},
+        {"exerciseId": "neck-side-right"},
+        {"exerciseId": "jaw-opening"}
       ]
     }
   ]

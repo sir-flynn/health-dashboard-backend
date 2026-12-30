@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 	"time"
 
@@ -50,6 +51,9 @@ func checkIDs(plan model.Programme) error {
 	}
 	for _, slot := range plan.Week {
 		for _, id := range slot.DayIDs {
+			if slices.ContainsFunc(plan.Days, func(day model.Day) bool { return day.ID == id && day.Home }) {
+				return fmt.Errorf("%s has the workout %q, which is a home workout", slot.Weekday, id)
+			}
 			if !workouts[id] {
 				return fmt.Errorf("%s has the workout %q, which is not in the plan", slot.Weekday, id)
 			}

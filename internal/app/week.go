@@ -151,7 +151,7 @@ func finishedSince(sessions []model.Session, day time.Time) []model.Session {
 	start := day.Format(time.DateOnly)
 	var out []model.Session
 	for _, s := range sessions {
-		if s.Kind == "workout" && s.Status == "complete" && s.Date >= start {
+		if s.Kind == kindWorkout && s.Status == "complete" && s.Date >= start {
 			out = append(out, s)
 		}
 	}

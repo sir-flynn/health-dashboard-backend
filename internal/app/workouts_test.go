@@ -45,7 +45,7 @@ func TestWholeWorkouts(t *testing.T) {
 	}
 	arms.Title = "Arm day"
 	prog, err := a.AddDay(ctx, arms) // The same save again.
-	if err != nil || len(prog.Days) != 5 {
+	if err != nil || len(prog.Days) != 6 {
 		t.Fatalf("%d workouts, %v", len(prog.Days), err)
 	}
 	if sunday := weekSlot(prog, "sunday"); sunday.Title != "Arm day" || sunday.Kind != "gym" {

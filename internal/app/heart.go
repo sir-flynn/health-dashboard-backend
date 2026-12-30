@@ -15,6 +15,9 @@ import (
 
 const legacyKind = "legacy"
 
+// hasHeart leaves out old logs, whose dates were made up, and short sessions at home, so they cannot take a gym workout's readings.
+func hasHeart(s model.Session) bool { return s.Kind != legacyKind && s.Kind != kindHome }
+
 type synced struct {
 	beats, resting, weight, energy []heart.Point
 	sleep                          []heart.Span
@@ -30,8 +33,8 @@ func (a *App) HeartSessions(ctx context.Context) ([]model.HeartSession, error) {
 	}
 	out := []model.HeartSession{}
 	for _, s := range sessions {
-		if s.Kind == legacyKind {
-			continue // Its date was made up, so nothing can match it.
+		if !hasHeart(s) {
+			continue
 		}
 		window := heart.Range(heart.Window(s, a.Now()), nil)
 		out = append(out, model.HeartSession{ID: s.ID, Title: s.Title, Date: s.Date, From: window.From, To: window.To, Heart: s.Heart})
@@ -89,7 +92,7 @@ func (a *App) saveHealth(ctx context.Context, id string, data synced) (model.Hea
 	}
 	matched := 0
 	for _, s := range sessions {
-		if s.Kind == legacyKind || s.HeartOff && id == "" {
+		if !hasHeart(s) || s.HeartOff && id == "" {
 			continue
 		}
 		changed, err := a.pair(ctx, s, data)

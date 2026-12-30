@@ -155,7 +155,7 @@ func (a *App) CreateSession(ctx context.Context, dayID string) (model.Session, e
 		Title:       day.Title,
 		Detail:      day.Detail,
 		Date:        local.Format("2006-01-02"),
-		Kind:        "workout",
+		Kind:        sessionKind(*day),
 		Status:      "in_progress",
 		StartedAt:   a.Now().UTC().Format(time.RFC3339),
 		PlanVersion: prog.Version,

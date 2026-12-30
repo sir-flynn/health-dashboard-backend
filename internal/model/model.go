@@ -143,6 +143,10 @@ type Tempo struct {
 	Top   float64 `json:"top"`
 	Lower float64 `json:"lower"`
 	Rest  float64 `json:"rest"`
+	// These are what the pacer says instead of its usual words. A TopWord means there is something to do at the top.
+	LiftWord  string `json:"liftWord,omitempty"`
+	TopWord   string `json:"topWord,omitempty"`
+	LowerWord string `json:"lowerWord,omitempty"`
 }
 
 // Stage is one step on the way to a harder version of a timed hold.
@@ -179,6 +183,8 @@ type Day struct {
 	Detail  string `json:"detail"`
 	Minutes string `json:"minutes"`
 	Slots   []Slot `json:"slots"`
+	// Home means it is done at home, on any day. It is not part of the gym week.
+	Home bool `json:"home,omitempty"`
 	// Own means it was made or changed in the app, so a new plan leaves them alone.
 	Own bool `json:"own,omitempty"`
 }

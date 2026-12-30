@@ -12,7 +12,17 @@ import (
 const (
 	maxWorkouts = 20
 	kindGym     = "gym"
+	// A session at home does not count for the gym week, and is not matched with the watch.
+	kindWorkout = "workout"
+	kindHome    = "home"
 )
+
+func sessionKind(day model.Day) string {
+	if day.Home {
+		return kindHome
+	}
+	return kindWorkout
+}
 
 // AddDay puts a new workout in the plan, on the weekdays chosen for it.
 func (a *App) AddDay(ctx context.Context, to model.Workout) (model.Programme, error) {
@@ -70,6 +80,9 @@ func checkWorkout(prog model.Programme, dayID string, to model.Workout) error {
 	if err := checkName(prog, dayID, to.Title); err != nil {
 		return err
 	}
+	if day := prog.Day(dayID); day != nil && day.Home && len(to.Weekdays) > 0 {
+		return &InputError{Msg: "A home workout can be done on any day, so it is not part of the week."}
+	}
 	for i, weekday := range to.Weekdays {
 		if weekdayIndex(weekday) < 0 || weekday != strings.ToLower(weekday) || slices.Contains(to.Weekdays[:i], weekday) {
 			return &InputError{Msg: "Those days are not valid."}
@@ -95,7 +108,10 @@ func checkName(prog model.Programme, dayID, title string) error {
 func change(prog *model.Programme, day *model.Day, to model.Workout) error {
 	renamed := tidyName(day.Title) != to.Title
 	if renamed || !sameLifts(day.Slots, to.Slots) {
-		day.Detail, day.Minutes = "", ""
+		day.Minutes = ""
+		if !day.Home { // There it says how often to do it, which stays true.
+			day.Detail = ""
+		}
 	}
 	day.Title, day.Slots, day.Own = to.Title, to.Slots, true
 	makeRoom(prog, *day)
